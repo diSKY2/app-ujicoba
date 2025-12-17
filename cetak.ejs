@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Laporan Absensi - <%= pegawai.nama %></title>
+    <style>
+        body { font-family: 'Times New Roman', serif; padding: 40px; }
+        .header { text-align: center; margin-bottom: 30px; border-bottom: 2px solid black; padding-bottom: 10px; }
+        .header h2 { margin: 0; }
+        .info-table { width: 100%; margin-bottom: 20px; border-collapse: collapse; }
+        .info-table td { padding: 5px; vertical-align: top; }
+        
+        .summary-box { border: 1px solid black; padding: 10px; display: flex; justify-content: space-between; margin-bottom: 20px; font-weight: bold; }
+        
+        .log-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+        .log-table th, .log-table td { border: 1px solid black; padding: 8px; text-align: center; }
+        .log-table th { background-color: #f0f0f0; }
+
+        @media print {
+            .btn-print { display: none; }
+            body { padding: 0; }
+        }
+        .btn-print { background: #007bff; color: white; padding: 10px 20px; border: none; cursor: pointer; margin-bottom: 20px; }
+    </style>
+</head>
+<body>
+    <button onclick="window.print()" class="btn-print">🖨️ Cetak Laporan (PDF)</button>
+
+    <div class="header">
+        <h2>LAPORAN ABSENSI PEGAWAI</h2>
+        <p>DIGITAL ABSEN by Aldi</p>
+        <p>Periode: <%= stats.bulan %></p>
+    </div>
+
+    <table class="log-table" style="margin-bottom: 30px;">
+        <thead>
+            <tr>
+                <th>NAMA PEGAWAI</th>
+                <th>NIP</th>
+                <th>JML HARI KERJA</th>
+                <th>IZIN</th>
+                <th>TANPA KETERANGAN</th>
+                <th>TOTAL MENIT (TARGET: <%= stats.targetMenit %>)</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><%= pegawai.nama %></td>
+                <td><%= pegawai.nip ? pegawai.nip : '-' %></td>
+                <td><%= stats.totalHadir %> Hari</td>
+                <td><%= stats.totalIzin %> Hari</td>
+                <td><%= stats.totalAlpha %> Hari</td>
+                <td><%= stats.totalMenit %> Menit</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3>Log Harian</h3>
+    <table class="log-table">
+        <thead>
+            <tr>
+                <th>Tanggal</th>
+                <th>Jam Masuk</th>
+                <th>Jam Pulang</th>
+                <th>Lembur Masuk</th>
+                <th>Lembur Pulang</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            <% logs.forEach(log => { %>
+            <tr>
+                <td><%= log.tanggal %></td>
+                <td><%= log.jamMasuk %></td>
+                <td><%= log.jamPulang ? log.jamPulang : '-' %></td>
+                <td><%= log.lemburMasuk ? log.lemburMasuk : '-' %></td>
+                <td><%= log.lemburPulang ? log.lemburPulang : '-' %></td>
+                <td><%= log.status %></td>
+            </tr>
+            <% }) %>
+            <% if(logs.length === 0) { %>
+                <tr><td colspan="6">Tidak ada data absensi bulan ini.</td></tr>
+            <% } %>
+        </tbody>
+    </table>
+
+    <div style="margin-top: 50px; display: flex; justify-content: flex-end;">
+        <div style="text-align: center;">
+            <p>Mengetahui,</p>
+            <br><br><br>
+            <p>( Supervisor / HRD )</p>
+        </div>
+    </div>
+</body>
+</html>
